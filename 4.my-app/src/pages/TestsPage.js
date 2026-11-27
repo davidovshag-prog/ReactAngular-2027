@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import './TestsPage.css';
+import axios from 'axios';
 
 const TESTS_URL = `${process.env.PUBLIC_URL}/tests/questions.json`;
 const IMAGES_URL = `${process.env.PUBLIC_URL}/tests/images`;
@@ -27,11 +28,14 @@ const TestsPage = () => {
         setLoading(true);
         setError(null);
         try {
-            const response = await fetch(TESTS_URL);
-            if (!response.ok) {
-                throw new Error(`HTTP ${response.status}`);
-            }
-            const data = await response.json();
+            // const response = await fetch(TESTS_URL);
+            // if (!response.ok) {
+            //     throw new Error(`HTTP ${response.status}`);
+            // }
+            const query = await axios.get(TESTS_URL);
+            const data = query.data;
+            console.log("List questions", data);
+
             setQuestions(data);
             setAnswers(new Array(data.length).fill(null));
             setCurrent(0);
